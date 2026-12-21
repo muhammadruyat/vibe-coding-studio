@@ -6,6 +6,8 @@ full-free dan UI 3D modern.
 
 Live: https://vibe-coding-studio.pages.dev
 
+CI/CD: Cloudflare Pages Git integration — push ke `main` otomatis build (`npm run build`) dan deploy.
+
 ## Stack (100% free-tier)
 
 - **Cloudflare Pages** — hosting frontend (`*.pages.dev`)

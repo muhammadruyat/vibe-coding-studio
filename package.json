@@ -1,0 +1,1 @@
+{"devDependencies":{"wrangler":"^4.0.0"},"name":"vibe-coding-studio","private":true,"scripts":{"build":"node scripts/build.mjs","check":"node --check _worker.js && node scripts/build.mjs","deploy":"npm run build && wrangler pages deploy dist --project-name vibe-coding-studio --branch main"},"type":"module","version":"1.0.0"}

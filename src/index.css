@@ -83,21 +83,66 @@ body {
   transform: translateY(-2px);
 }
 
-/* Latar strata fosil: garis kontur halus + glow radial */
+/* Latar strata fosil: garis kontur + glow radial dramatis + vignette */
 .strata-bg {
   background:
-    radial-gradient(900px 480px at 78% -10%, rgba(245, 181, 68, 0.13), transparent 60%),
-    radial-gradient(760px 460px at 8% 12%, rgba(52, 211, 153, 0.1), transparent 60%),
+    radial-gradient(1100px 620px at 80% -12%, rgba(245, 181, 68, 0.22), transparent 62%),
+    radial-gradient(900px 560px at 6% 10%, rgba(52, 211, 153, 0.17), transparent 62%),
+    radial-gradient(700px 500px at 55% 115%, rgba(245, 158, 46, 0.1), transparent 65%),
     var(--fossil-bg);
 }
 .strata-lines {
   background-image: repeating-linear-gradient(
     -8deg,
     transparent 0 46px,
-    rgba(190, 242, 100, 0.045) 46px 47px
+    rgba(190, 242, 100, 0.06) 46px 47px
   );
-  mask-image: linear-gradient(to bottom, black, transparent 78%);
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent 78%);
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+.hero-vignette {
+  background: radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(3, 6, 5, 0.72) 100%);
+}
+
+/* Judul hero: gradient amber→zamrud berpendar */
+.hero-gradient-text {
+  background: linear-gradient(92deg, #fcd34d 0%, #f5b544 34%, #a3e635 68%, #34d399 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 26px rgba(245, 181, 68, 0.35));
+}
+
+/* Animasi masuk hero berurutan */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* CTA utama berpendar */
+.cta-glow {
+  box-shadow:
+    0 0 0 1px rgba(245, 181, 68, 0.55),
+    0 10px 38px -8px rgba(245, 181, 68, 0.65),
+    0 0 64px -12px rgba(52, 211, 153, 0.45);
+  transition: box-shadow 0.25s ease, transform 0.25s ease, background-color 0.2s ease;
+}
+.cta-glow:hover {
+  box-shadow:
+    0 0 0 1px rgba(252, 211, 77, 0.8),
+    0 14px 46px -8px rgba(245, 181, 68, 0.85),
+    0 0 84px -10px rgba(52, 211, 153, 0.6);
+  transform: translateY(-1px);
 }
 
 /* Kartu file CSS 3D (fallback hero tanpa WebGL) */
@@ -106,11 +151,27 @@ body {
 }
 .fossil-core-css {
   background:
-    radial-gradient(circle at 32% 28%, rgba(245, 181, 68, 0.85), rgba(245, 181, 68, 0.12) 46%, transparent 68%),
-    radial-gradient(circle at 72% 78%, rgba(52, 211, 153, 0.55), transparent 55%),
+    radial-gradient(circle at 50% 50%, rgba(167, 243, 208, 0.9), rgba(245, 181, 68, 0.55) 26%, transparent 52%),
+    radial-gradient(circle at 32% 28%, rgba(245, 181, 68, 0.9), rgba(245, 181, 68, 0.14) 48%, transparent 70%),
+    radial-gradient(circle at 72% 78%, rgba(52, 211, 153, 0.65), transparent 58%),
     #101a15;
   clip-path: polygon(50% 0%, 93% 25%, 100% 68%, 72% 100%, 24% 96%, 0% 58%, 8% 18%);
-  box-shadow: var(--fossil-glow-amber);
+  filter: drop-shadow(0 0 44px rgba(245, 181, 68, 0.5)) drop-shadow(0 0 90px rgba(52, 211, 153, 0.3));
+  animation: fossil-pulse 4.2s ease-in-out infinite;
+}
+@keyframes fossil-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+.fossil-halo-css {
+  background:
+    radial-gradient(circle, rgba(245, 181, 68, 0.34), rgba(52, 211, 153, 0.14) 46%, transparent 68%);
+  filter: blur(6px);
 }
 .file-card-css {
   transform-style: preserve-3d;
@@ -146,8 +207,18 @@ body {
     transform: none;
     transition: none;
   }
-  .file-card-css {
+  .file-card-css,
+  .fossil-core-css {
     animation: none;
+  }
+  .hero-rise {
+    opacity: 1;
+    animation: none;
+  }
+  .cta-glow,
+  .cta-glow:hover {
+    transition: none;
+    transform: none;
   }
   .card-fossil,
   .card-fossil:hover {

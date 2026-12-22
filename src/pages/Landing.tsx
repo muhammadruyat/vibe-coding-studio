@@ -138,19 +138,26 @@ function Hero() {
   return (
     <section className="strata-bg relative overflow-hidden pt-32 pb-16 sm:pt-40 lg:pb-24">
       <div className="strata-lines pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2">
+      <div className="hero-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-6">
         <div>
-          <Badge>🦴 Fosil Hidup · Redesign Fase 1</Badge>
-          <h1 className="font-display mt-6 text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <div className="hero-rise">
+            <Badge>🦴 Fosil Hidup · Redesign Fase 1</Badge>
+          </div>
+          <h1
+            className="hero-rise font-display mt-6 text-[2.65rem] leading-[1.02] font-bold tracking-tight text-balance sm:text-6xl lg:text-7xl"
+            style={{ animationDelay: "0.12s" }}
+          >
             Fondasi SaaS profesional untuk AI coding agent —{" "}
-            <span className="text-fossil-amber">gratis</span>, dalam Bahasa Indonesia
+            <span className="hero-gradient-text">gratis</span>, dalam Bahasa Indonesia
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-fossil-muted">
+          <p className="hero-rise mt-6 max-w-xl text-lg leading-relaxed text-fossil-muted" style={{ animationDelay: "0.24s" }}>
             Jawab wizard 5 langkah, unduh <strong className="text-fossil-text">31 file</strong> yang dibaca Claude
             Code, Cursor, Copilot &amp; kawan-kawan. Satu fondasi. Semua agent. Tanpa lock-in.
           </p>
           <form
-            className="glass mt-8 flex flex-col gap-2 rounded-2xl p-2 sm:flex-row sm:items-center"
+            className="hero-rise glass mt-8 flex flex-col gap-2 rounded-2xl p-2 shadow-[0_0_70px_-18px_rgba(245,181,68,0.55)] sm:flex-row sm:items-center"
+            style={{ animationDelay: "0.36s" }}
             onSubmit={(e) => {
               e.preventDefault();
               window.location.href = "/app";
@@ -166,23 +173,26 @@ function Hero() {
               placeholder="Ceritakan idemu… mis. SaaS invoice untuk UMKM"
               className="min-h-11 flex-1 rounded-xl bg-transparent px-4 text-[15px] text-fossil-text placeholder:text-fossil-muted/70 focus:outline-none"
             />
-            <Button type="submit" className="shrink-0">
+            <Button type="submit" className="cta-glow shrink-0 px-6 py-3 text-[15px]">
               Buat Fondasiku →
             </Button>
           </form>
-          <div className="mt-4 flex flex-wrap gap-2" aria-label="Contoh ide">
+          <div className="hero-rise mt-4 flex flex-wrap gap-2" style={{ animationDelay: "0.46s" }} aria-label="Contoh ide">
             {chips.map((chip) => (
               <button
                 key={chip}
                 type="button"
                 onClick={() => setIdea(chip)}
-                className="min-h-9 rounded-full border border-fossil-line px-3.5 py-1.5 text-[13px] text-fossil-muted transition-colors hover:border-fossil-amber/50 hover:text-fossil-amber"
+                className="min-h-11 rounded-full border border-fossil-line px-4 py-2 text-[13px] text-fossil-muted transition-colors hover:border-fossil-amber/50 hover:text-fossil-amber"
               >
                 {chip}
               </button>
             ))}
           </div>
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[13px] text-fossil-muted">
+          <ul
+            className="hero-rise mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[13px] text-fossil-muted"
+            style={{ animationDelay: "0.56s" }}
+          >
             <li>
               <span className="text-fossil-emerald">31</span> file fondasi
             </li>

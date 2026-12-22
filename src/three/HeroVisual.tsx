@@ -89,18 +89,29 @@ export default function HeroVisual() {
   }, [mode]);
 
   return (
-    <div ref={wrapRef} className="relative mx-auto aspect-square w-full max-w-[560px]">
-      <p className="sr-only">
-        Ilustrasi inti fosil kaca yang diorbit kartu file PRD.md, AGENTS.md, DESIGN.md, dan SKILL.md.
-      </p>
-      {mode === "3d" ? (
-        <Suspense fallback={<FossilFallback />}>
-          <div className="absolute inset-0" aria-hidden="true">
-            <FossilScene active={active} />
-          </div>
-        </Suspense>
-      ) : (
-        <FossilFallback />
+    <div className="hero-rise relative" style={{ animationDelay: "0.2s" }}>
+      <div
+        ref={wrapRef}
+        className="relative mx-auto aspect-square w-full max-w-[640px] lg:-mr-10 lg:scale-[1.06]"
+      >
+        <p className="sr-only">
+          Ilustrasi inti fosil kaca berpendar yang diorbit delapan kartu file fondasi, termasuk PRD.md, AGENTS.md,
+          DESIGN.md, dan SKILL.md.
+        </p>
+        {mode === "3d" ? (
+          <Suspense fallback={<FossilFallback />}>
+            <div className="absolute inset-0" aria-hidden="true">
+              <FossilScene active={active} />
+            </div>
+          </Suspense>
+        ) : (
+          <FossilFallback />
+        )}
+      </div>
+      {mode === "3d" && (
+        <p className="pointer-events-none -mt-4 text-center font-mono text-[11px] tracking-widest text-fossil-muted/80 uppercase">
+          klik inti fosilnya ✦
+        </p>
       )}
     </div>
   );

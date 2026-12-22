@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /app
+Sitemap: https://vibe-coding-studio.pages.dev/sitemap.xml

@@ -1,0 +1,6 @@
+# Vibe Coding Studio
+
+> Generator fondasi proyek vibe coding berbahasa Indonesia: jawab wizard singkat, hasilkan 31 file (PRD.md, AGENTS.md, DESIGN.md, SKILL.md, dan lainnya) yang dibaca AI coding agent mana pun, dengan stack full-free Cloudflare + GitHub.
+
+## Halaman
+- [Beranda](https://vibe-coding-studio.pages.dev/): ringkasan produk, file yang dihasilkan, cara kerja, katalog tools, pricing gratis, FAQ.
